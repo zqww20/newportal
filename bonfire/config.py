@@ -81,6 +81,12 @@ CERTSPOTTER_URL = (
     "https://api.certspotter.com/v1/issuances"
     "?domain={domain}&include_subdomains=true&expand=dns_names"
 )
+URLSCAN_URL = "https://urlscan.io/api/v1/search/?q=domain:{domain}&size=10000"
+ANUBIS_URL = "https://jldc.me/anubis/subdomains/{domain}"
+WAYBACK_URL = (
+    "https://web.archive.org/cdx/search/cdx"
+    "?url=*.{domain}&output=json&fl=original&collapse=urlkey&limit=50000"
+)
 
 # Statistics Canada census-subdivision population file (2021 Census, table
 # 98-10-0002).  If it cannot be fetched/parsed we fall back to a baked-in list

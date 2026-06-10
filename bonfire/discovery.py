@@ -21,7 +21,7 @@ import requests
 
 from . import config
 from .cache import Cache
-from .concurrency import RateLimiter
+from .concurrency import RateLimiter, host_of
 
 log = logging.getLogger("bonfire.discovery")
 
@@ -136,11 +136,84 @@ def discover_certspotter(cache, timeout, limiter) -> Set[str]:
     return hosts
 
 
+def discover_urlscan(cache, timeout, limiter) -> Set[str]:
+    hosts: Set[str] = set()
+    for base in config.BASE_DOMAINS:
+        cache_key = f"urlscan::{base}"
+        cached = cache.get_source(cache_key) if cache else None
+        if cached is not None:
+            hosts |= set(cached)
+            continue
+        try:
+            data = _get_json(config.URLSCAN_URL.format(domain=base), timeout, limiter, "urlscan.io")
+            names = []
+            for row in data.get("results", []) if isinstance(data, dict) else []:
+                page = row.get("page", {}) or {}
+                names.append(page.get("domain", ""))
+                names.append(page.get("apexDomain", ""))
+            found = _normalise_hosts(names)
+            hosts |= found
+            if cache:
+                cache.set_source(cache_key, sorted(found))
+            log.info("urlscan %s: %d hosts", base, len(found))
+        except Exception as exc:
+            log.warning("urlscan %s failed: %s", base, exc)
+    return hosts
+
+
+def discover_anubis(cache, timeout, limiter) -> Set[str]:
+    hosts: Set[str] = set()
+    for base in config.BASE_DOMAINS:
+        cache_key = f"anubis::{base}"
+        cached = cache.get_source(cache_key) if cache else None
+        if cached is not None:
+            hosts |= set(cached)
+            continue
+        try:
+            data = _get_json(config.ANUBIS_URL.format(domain=base), timeout, limiter, "jldc.me")
+            found = _normalise_hosts(data if isinstance(data, list) else [])
+            hosts |= found
+            if cache:
+                cache.set_source(cache_key, sorted(found))
+            log.info("anubis %s: %d hosts", base, len(found))
+        except Exception as exc:
+            log.warning("anubis %s failed: %s", base, exc)
+    return hosts
+
+
+def discover_wayback(cache, timeout, limiter) -> Set[str]:
+    hosts: Set[str] = set()
+    for base in config.BASE_DOMAINS:
+        cache_key = f"wayback::{base}"
+        cached = cache.get_source(cache_key) if cache else None
+        if cached is not None:
+            hosts |= set(cached)
+            continue
+        try:
+            data = _get_json(config.WAYBACK_URL.format(domain=base), timeout, limiter, "web.archive.org")
+            # CDX returns [["original"], ["http://sub.base/..."], ...]; skip header.
+            names = []
+            for row in (data[1:] if isinstance(data, list) else []):
+                url = row[0] if isinstance(row, list) and row else ""
+                names.append(host_of(url))
+            found = _normalise_hosts(names)
+            hosts |= found
+            if cache:
+                cache.set_source(cache_key, sorted(found))
+            log.info("wayback %s: %d hosts", base, len(found))
+        except Exception as exc:
+            log.warning("wayback %s failed: %s", base, exc)
+    return hosts
+
+
 # Registry of passive sources: name -> callable(cache, timeout, limiter) -> hosts
 PASSIVE_SOURCES: Dict[str, Callable] = {
     "crtsh": discover_crtsh,
     "hackertarget": discover_hackertarget,
     "certspotter": discover_certspotter,
+    "urlscan": discover_urlscan,
+    "anubis": discover_anubis,
+    "wayback": discover_wayback,
 }
 
 

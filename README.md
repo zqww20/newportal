@@ -40,8 +40,9 @@ Everything else in the pipeline exists to (a) generate good candidate slugs and
    - **Certificate Transparency** via [crt.sh] (`%.bonfirehub.ca` / `.com`).
      Most certs are wildcards, so this source alone is incomplete — expected;
      it is one input of several.
-   - **Passive DNS / CT** that need no API key: [hackertarget] hostsearch and
-     [certspotter] issuances. Missing keys / non-responses are skipped.
+   - **Passive DNS / CT / archives** that need no API key: [hackertarget]
+     hostsearch, [certspotter] issuances, [urlscan.io], Anubis ([jldc.me]), and
+     the Wayback Machine CDX index. Missing keys / non-responses are skipped.
    - **Slug generation** from Canadian organisation names (below).
 2. **DNS-verify** every candidate against **both** `.ca` and `.com`; keep
    resolvers, discard `NXDOMAIN`.
@@ -60,8 +61,13 @@ Names that seed slug generation come from:
   If that is unfetchable/unparseable, it **falls back to a baked-in list of
   municipalities over ~20k population** across every province and territory.
 - **Curated public bodies** (these also back the geo reference set): Canadian
-  port authorities, health authorities, universities & colleges, transit
-  agencies, school boards, and police / water / utility / regional boards.
+  port authorities, health authorities & hospitals, universities / colleges /
+  CEGEPs, transit agencies, school boards, police / water / utility / regional
+  boards, public libraries, airport authorities, crown corporations, First
+  Nations & tribal councils, conservation authorities, BC regional districts,
+  and housing authorities.
+- **Your own names/slugs** via `--names-file` and `--slug-file` (see
+  *Maximizing recall* below) — the simplest way to widen coverage.
 
 ## Slug variant rules
 
@@ -133,9 +139,43 @@ python bonfire_discover.py --no-http
 
 Useful flags (`--help` for all): `--out`, `--concurrency` (default 20),
 `--dns-timeout` / `--http-timeout`, `--resolvers 1.1.1.1,8.8.8.8`,
-`--sources crtsh hackertarget certspotter`, `--slugs-only` / `--passive-only`,
-`--strict-http` (drop anything not HTTP-confirmed), `--max-variants`,
-`--limit` (debug), `--no-cache`, `-v` / `-q`.
+`--sources crtsh hackertarget certspotter urlscan anubis wayback`,
+`--names-file FILE`, `--slug-file FILE`, `--statcan-url URL`,
+`--slugs-only` / `--passive-only`, `--strict-http` (drop anything not
+HTTP-confirmed), `--max-variants`, `--limit` (debug), `--no-cache`, `-v` / `-q`.
+
+## Maximizing recall
+
+Discovery is precision-first by default. To find as many portals as possible,
+in rough order of impact:
+
+1. **Run on an open network.** crt.sh / hackertarget / certspotter / urlscan /
+   anubis / wayback return real subdomains directly — no guessing. (In a locked
+   -down environment these are blocked and contribute nothing; slug generation
+   carries the run.)
+2. **Pour in more names** — the highest-leverage local lever:
+   ```bash
+   # one org per line; optional ", PROV"
+   python bonfire_discover.py --names-file my_orgs.txt
+   ```
+   Each name is expanded through the slug-variant rules. Add municipalities,
+   hospitals, libraries, airports, First Nations, crown corps, etc.
+3. **Test raw slugs directly** (bypass name→slug generation):
+   ```bash
+   python bonfire_discover.py --slug-file my_slugs.txt   # one slug per line
+   ```
+   Good for brute-forcing a wordlist of place names / abbreviations against
+   both TLDs — cheap because there is no wildcard DNS.
+4. **Unlock all municipalities** with a working StatCan CSV:
+   `--statcan-url "<current census-subdivision CSV>"` (drops the 20k threshold
+   to every census subdivision). Or extend `MUNICIPALITIES_ADDITIONAL` /
+   `CURATED_COLLECTIONS` in `bonfire/reference_data.py` — both flow automatically
+   into slug generation *and* the geo classifier.
+5. **Raise `--max-variants`** if you add orgs with unusual slug conventions
+   (the default 14 rarely binds for normal names).
+
+Re-runs are cheap (DNS results are cached), so iterate: widen inputs → re-run →
+review the new rows.
 
 ## Engineering notes
 
@@ -195,3 +235,5 @@ requirements.txt
 [crt.sh]: https://crt.sh
 [hackertarget]: https://hackertarget.com/
 [certspotter]: https://sslmate.com/certspotter/
+[urlscan.io]: https://urlscan.io/
+[jldc.me]: https://jldc.me/

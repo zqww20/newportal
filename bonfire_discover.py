@@ -29,7 +29,9 @@ from bonfire.cache import Cache
 from bonfire.concurrency import RateLimiter
 from bonfire.dns_verify import resolve_host
 from bonfire.http_verify import HttpResult, confirm_portal
-from bonfire.orgsources import OrgRecord, build_slug_index, gather_orgs
+from bonfire.orgsources import (
+    OrgRecord, build_slug_index, gather_orgs, load_slug_file,
+)
 
 log = logging.getLogger("bonfire")
 
@@ -92,7 +94,7 @@ def build_candidates(
     if not args.passive_only:
         orgs = gather_orgs(
             cache, use_statcan=not args.no_statcan, timeout=args.http_timeout,
-            statcan_url=args.statcan_url or None,
+            statcan_url=args.statcan_url or None, names_file=args.names_file or None,
         )
         slug_index = build_slug_index(orgs, max_variants=args.max_variants)
         log.info("slug generation: %d orgs -> %d distinct slugs", len(orgs), len(slug_index))
@@ -102,6 +104,16 @@ def build_candidates(
                 if c is not None:
                     c.sources.add("slug-generation")
                     c.matched_orgs = orgs_for_slug
+
+    # --- Raw slug file (test arbitrary slugs directly) ---
+    if args.slug_file:
+        raw = load_slug_file(args.slug_file)
+        for slug in raw:
+            for tld in config.TLDS:
+                c = ensure(f"{slug}.bonfirehub.{tld}")
+                if c is not None:
+                    c.sources.add("slug-file")
+        log.info("slug file: %d raw slugs added", len(raw))
 
     # --- Passive discovery (crt.sh, hackertarget, certspotter) ---
     if not args.slugs_only:
@@ -317,6 +329,10 @@ def build_arg_parser() -> argparse.ArgumentParser:
                    help="skip the StatCan fetch; use the offline municipality list")
     p.add_argument("--statcan-url", default="",
                    help="override the StatCan census-subdivision CSV URL")
+    p.add_argument("--names-file", default="",
+                   help="extra org names (one per line, optional ', PROV') -> slug variants")
+    p.add_argument("--slug-file", default="",
+                   help="raw slugs (one per line) to DNS-test directly")
     p.add_argument("--no-http", action="store_true",
                    help="skip HTTP confirmation (resolvers become needs_review)")
     p.add_argument("--strict-http", action="store_true",

@@ -146,11 +146,54 @@ def _abbrev(province: str) -> str:
     return reference_data.PROVINCES.get(p, "")
 
 
+def load_names_file(path: str) -> List[OrgRecord]:
+    """Load arbitrary org names, one per line. Optional ``Name, PROV`` form.
+
+    Lines beginning with ``#`` are comments. The province (2-letter) is optional
+    and used to fill the CSV / geo when present.
+    """
+    out: List[OrgRecord] = []
+    try:
+        with open(path, encoding="utf-8") as fh:
+            for line in fh:
+                line = line.strip()
+                if not line or line.startswith("#"):
+                    continue
+                province = ""
+                name = line
+                if "," in line:
+                    name, maybe_prov = line.rsplit(",", 1)
+                    maybe_prov = maybe_prov.strip().upper()
+                    if maybe_prov in reference_data.PROVINCES.values():
+                        province = maybe_prov
+                    else:
+                        name = line  # comma was part of the name, not a province
+                out.append(OrgRecord(name.strip(), province, "user", source="names-file"))
+    except OSError as exc:
+        log.warning("could not read names file %s: %s", path, exc)
+    return out
+
+
+def load_slug_file(path: str) -> List[str]:
+    """Load raw slugs to DNS-test directly (one per line, ``#`` comments)."""
+    slugs: List[str] = []
+    try:
+        with open(path, encoding="utf-8") as fh:
+            for line in fh:
+                s = line.strip().lower()
+                if s and not s.startswith("#"):
+                    slugs.append(s)
+    except OSError as exc:
+        log.warning("could not read slug file %s: %s", path, exc)
+    return slugs
+
+
 def gather_orgs(
     cache: Optional[Cache] = None,
     use_statcan: bool = True,
     timeout: float = config.DEFAULT_HTTP_TIMEOUT,
     statcan_url: Optional[str] = None,
+    names_file: Optional[str] = None,
 ) -> List[OrgRecord]:
     """Union of all org-name sources, de-duplicated by (name, category)."""
     orgs: List[OrgRecord] = []
@@ -160,18 +203,17 @@ def gather_orgs(
         municipalities = fetch_statcan_municipalities(cache, timeout, statcan_url)
     if not municipalities:
         municipalities = _records_from_pairs(
-            reference_data.MUNICIPALITIES_OVER_20K, "municipality", "fallback_municipality"
+            reference_data.all_municipalities(), "municipality", "fallback_municipality"
         )
     orgs += municipalities
 
-    orgs += _records_from_pairs(reference_data.PORT_AUTHORITIES, "port_authority", "curated")
-    orgs += _records_from_pairs(reference_data.HEALTH_AUTHORITIES, "health", "curated")
-    orgs += _records_from_pairs(reference_data.UNIVERSITIES_COLLEGES, "education", "curated")
-    orgs += _records_from_pairs(reference_data.TRANSIT_AGENCIES, "transit", "curated")
-    orgs += _records_from_pairs(reference_data.SCHOOL_BOARDS, "school_board", "curated")
-    orgs += _records_from_pairs(
-        reference_data.UTILITIES_POLICE_WATER, "utility_police_water", "curated"
-    )
+    # Every curated collection from the registry (adding one there flows here).
+    for collection, category in reference_data.CURATED_COLLECTIONS:
+        orgs += _records_from_pairs(collection, category, "curated")
+
+    # User-supplied names (highest-recall lever: pour in any org names).
+    if names_file:
+        orgs += load_names_file(names_file)
 
     # De-duplicate by (lowercased name, category).
     seen = set()

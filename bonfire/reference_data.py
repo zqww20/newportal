@@ -299,3 +299,230 @@ UTILITIES_POLICE_WATER: List[Tuple] = [
     ("Halifax Water", "NS"), ("EPCOR Water", "AB"),
     ("Greater Vancouver Water District", "BC"),
 ]
+
+# ==========================================================================
+# EXPANDED REFERENCE SET (recall boosters)
+# More Canadian public bodies that are plausible Bonfire/Euna customers. These
+# feed both slug generation and the geo reference set.
+# ==========================================================================
+
+# --- Additional municipalities (incl. many under 20k) ---------------------
+MUNICIPALITIES_ADDITIONAL: List[Tuple[str, str]] = [
+    # Ontario
+    ("Cobourg", "ON"), ("Collingwood", "ON"), ("Midland", "ON"), ("Owen Sound", "ON"),
+    ("Brant", "ON"), ("Centre Wellington", "ON"), ("Wasaga Beach", "ON"), ("Fort Erie", "ON"),
+    ("Grimsby", "ON"), ("Lincoln", "ON"), ("Pelham", "ON"), ("Thorold", "ON"),
+    ("Port Colborne", "ON"), ("Wilmot", "ON"), ("Woolwich", "ON"), ("Tillsonburg", "ON"),
+    ("Ingersoll", "ON"), ("Strathroy-Caradoc", "ON"), ("Cornwall", "ON"), ("Pembroke", "ON"),
+    ("Petawawa", "ON"), ("Hawkesbury", "ON"), ("Carleton Place", "ON"), ("Smiths Falls", "ON"),
+    ("Cobalt", "ON"), ("Kenora", "ON"), ("Dryden", "ON"), ("Elliot Lake", "ON"),
+    ("Kapuskasing", "ON"), ("Temiskaming Shores", "ON"), ("Hearst", "ON"),
+    ("Huntsville", "ON"), ("Bracebridge", "ON"), ("Gravenhurst", "ON"), ("Parry Sound", "ON"),
+    ("Essa", "ON"), ("New Tecumseth", "ON"), ("Springwater", "ON"), ("Oro-Medonte", "ON"),
+    ("Selwyn", "ON"), ("Scugog", "ON"), ("Uxbridge", "ON"), ("Brock", "ON"),
+    ("Saugeen Shores", "ON"), ("South Bruce Peyninsula", "ON"), ("Hanover", "ON"),
+    ("Greater Napanee", "ON"), ("Loyalist", "ON"), ("Prince Edward County", "ON"),
+    ("Wellington North", "ON"), ("Mapleton", "ON"), ("North Grenville", "ON"),
+    ("Russell", "ON"), ("Clarence-Rockland", "ON"), ("The Nation", "ON"),
+    # Quebec
+    ("Boisbriand", "QC"), ("Sainte-Therese", "QC"), ("Mont-Royal", "QC"), ("Cote Saint-Luc", "QC"),
+    ("Pointe-Claire", "QC"), ("Kirkland", "QC"), ("Beaconsfield", "QC"), ("Vaudreuil-Dorion", "QC"),
+    ("Sainte-Julie", "QC"), ("Saint-Bruno-de-Montarville", "QC"), ("Varennes", "QC"),
+    ("Candiac", "QC"), ("La Prairie", "QC"), ("Saint-Constant", "QC"), ("Saint-Lambert", "QC"),
+    ("Magog", "QC"), ("Thetford Mines", "QC"), ("Sept-Iles", "QC"), ("Baie-Comeau", "QC"),
+    ("Alma", "QC"), ("Val-d'Or", "QC"), ("Amos", "QC"), ("Joliette", "QC"),
+    ("Sainte-Marie", "QC"), ("Cowansville", "QC"), ("Lachute", "QC"), ("Beauharnois", "QC"),
+    ("Gaspe", "QC"), ("Matane", "QC"), ("Riviere-du-Loup", "QC"),
+    # British Columbia
+    ("Squamish", "BC"), ("Whistler", "BC"), ("Pitt Meadows", "BC"), ("Sechelt", "BC"),
+    ("Powell River", "BC"), ("Parksville", "BC"), ("Qualicum Beach", "BC"), ("Comox", "BC"),
+    ("Salmon Arm", "BC"), ("Summerland", "BC"), ("Cranbrook", "BC"), ("Fernie", "BC"),
+    ("Nelson", "BC"), ("Trail", "BC"), ("Castlegar", "BC"), ("Williams Lake", "BC"),
+    ("Quesnel", "BC"), ("Terrace", "BC"), ("Kitimat", "BC"), ("Prince Rupert", "BC"),
+    ("Fort St. John", "BC"), ("Dawson Creek", "BC"), ("Port Alberni", "BC"), ("Oak Bay", "BC"),
+    ("Esquimalt", "BC"), ("Central Saanich", "BC"), ("North Cowichan", "BC"), ("Sidney", "BC"),
+    ("Revelstoke", "BC"), ("Rossland", "BC"), ("View Royal", "BC"), ("Sooke", "BC"),
+    # Alberta
+    ("Brooks", "AB"), ("Wetaskiwin", "AB"), ("Canmore", "AB"), ("High River", "AB"),
+    ("Strathmore", "AB"), ("Stony Plain", "AB"), ("Morinville", "AB"), ("Hinton", "AB"),
+    ("Whitecourt", "AB"), ("Olds", "AB"), ("Innisfail", "AB"), ("Taber", "AB"),
+    ("Banff", "AB"), ("Drayton Valley", "AB"), ("Coaldale", "AB"), ("Blackfalds", "AB"),
+    # Manitoba / Saskatchewan
+    ("Morden", "MB"), ("Dauphin", "MB"), ("The Pas", "MB"), ("Flin Flon", "MB"),
+    ("Melfort", "SK"), ("Weyburn", "SK"), ("Humboldt", "SK"), ("Meadow Lake", "SK"),
+    ("Kindersley", "SK"),
+    # Atlantic / North
+    ("Amherst", "NS"), ("Bridgewater", "NS"), ("Yarmouth", "NS"), ("Antigonish", "NS"),
+    ("Wolfville", "NS"), ("Stellarton", "NS"), ("Oromocto", "NB"), ("Sackville", "NB"),
+    ("Woodstock", "NB"), ("Campbellton", "NB"), ("Shediac", "NB"),
+    ("Gander", "NL"), ("Stephenville", "NL"), ("Clarenville", "NL"), ("Labrador City", "NL"),
+    ("Stratford", "PE"), ("Cornwall", "PE"),
+    ("Hay River", "NT"), ("Dawson City", "YT"), ("Rankin Inlet", "NU"),
+]
+
+# --- Public library systems -----------------------------------------------
+LIBRARIES: List[Tuple] = [
+    ("Toronto Public Library", "ON"), ("Ottawa Public Library", "ON"),
+    ("Vancouver Public Library", "BC"), ("Calgary Public Library", "AB"),
+    ("Edmonton Public Library", "AB"), ("Winnipeg Public Library", "MB"),
+    ("Mississauga Library", "ON"), ("Hamilton Public Library", "ON"),
+    ("London Public Library", "ON"), ("Brampton Library", "ON"),
+    ("Markham Public Library", "ON"), ("Halifax Public Libraries", "NS"),
+    ("Burlington Public Library", "ON"), ("Richmond Hill Public Library", "ON"),
+    ("Greater Victoria Public Library", "BC"), ("Regina Public Library", "SK"),
+    ("Saskatoon Public Library", "SK"), ("Fraser Valley Regional Library", "BC"),
+    ("Okanagan Regional Library", "BC"),
+]
+
+# --- Airport authorities --------------------------------------------------
+AIRPORTS: List[Tuple] = [
+    ("Greater Toronto Airports Authority", "ON", "Toronto Pearson"),
+    ("Vancouver Airport Authority", "BC", "YVR"),
+    ("Calgary Airport Authority", "AB"), ("Edmonton International Airport", "AB"),
+    ("Ottawa International Airport Authority", "ON"), ("Winnipeg Airports Authority", "MB"),
+    ("Halifax International Airport Authority", "NS"),
+    ("Aeroports de Montreal", "QC", "Montreal-Trudeau"),
+    ("Greater Moncton International Airport", "NB"),
+    ("Regina Airport Authority", "SK"), ("Saskatoon Airport Authority", "SK"),
+    ("Victoria Airport Authority", "BC"), ("Kelowna International Airport", "BC"),
+    ("Thunder Bay International Airport", "ON"),
+    ("St. John's International Airport Authority", "NL"),
+    ("London International Airport", "ON"),
+]
+
+# --- Crown corporations & provincial agencies -----------------------------
+CROWN_CORPS: List[Tuple] = [
+    ("BC Ferries", "BC"), ("Insurance Corporation of British Columbia", "BC", "ICBC"),
+    ("BC Housing", "BC"), ("BC Lottery Corporation", "BC", "BCLC"),
+    ("WorkSafeBC", "BC"), ("TransLink", "BC"),
+    ("Liquor Control Board of Ontario", "ON", "LCBO"), ("Ontario Power Generation", "ON", "OPG"),
+    ("Metrolinx", "ON"), ("Infrastructure Ontario", "ON"), ("eHealth Ontario", "ON"),
+    ("Workplace Safety and Insurance Board", "ON", "WSIB"),
+    ("Hydro-Quebec", "QC"), ("Societe des alcools du Quebec", "QC", "SAQ"),
+    ("Loto-Quebec", "QC"), ("Investissement Quebec", "QC"),
+    ("Saskatchewan Government Insurance", "SK", "SGI"),
+    ("Manitoba Public Insurance", "MB", "MPI"), ("Manitoba Liquor and Lotteries", "MB"),
+    ("Alberta Gaming Liquor and Cannabis", "AB", "AGLC"), ("Travel Alberta", "AB"),
+    ("Nova Scotia Liquor Corporation", "NS", "NSLC"),
+    ("Nalcor Energy", "NL"), ("Newfoundland and Labrador Hydro", "NL"),
+    ("Canada Post", ""), ("Via Rail", ""), ("Canada Mortgage and Housing Corporation", "", "CMHC"),
+]
+
+# --- First Nations, tribal councils, Indigenous organizations --------------
+FIRST_NATIONS: List[Tuple] = [
+    ("Six Nations of the Grand River", "ON"), ("Mississaugas of the Credit First Nation", "ON"),
+    ("Wikwemikong Unceded Territory", "ON"), ("Nishnawbe Aski Nation", "ON"),
+    ("Membertou First Nation", "NS"), ("Eskasoni First Nation", "NS"),
+    ("Millbrook First Nation", "NS"), ("Tk'emlups te Secwepemc", "BC"),
+    ("Musqueam Indian Band", "BC"), ("Squamish Nation", "BC"), ("Tsleil-Waututh Nation", "BC"),
+    ("Westbank First Nation", "BC"), ("Cowichan Tribes", "BC"), ("Osoyoos Indian Band", "BC"),
+    ("Saddle Lake Cree Nation", "AB"), ("Tsuut'ina Nation", "AB"),
+    ("Blood Tribe", "AB"), ("Cowessess First Nation", "SK"),
+    ("File Hills Qu'Appelle Tribal Council", "SK"), ("Southern Chiefs Organization", "MB"),
+    ("Assembly of First Nations", ""), ("Metis Nation of Ontario", "ON"),
+]
+
+# --- Conservation authorities (Ontario) -----------------------------------
+CONSERVATION_AUTHORITIES: List[Tuple] = [
+    ("Toronto and Region Conservation Authority", "ON", "TRCA"),
+    ("Credit Valley Conservation", "ON"), ("Conservation Halton", "ON"),
+    ("Grand River Conservation Authority", "ON"), ("Lake Simcoe Region Conservation Authority", "ON"),
+    ("Nottawasaga Valley Conservation Authority", "ON"),
+    ("Hamilton Conservation Authority", "ON"), ("Otonabee Conservation", "ON"),
+    ("Upper Thames River Conservation Authority", "ON"),
+    ("Conservation Authorities of Ontario", "ON"),
+    ("Rideau Valley Conservation Authority", "ON"),
+    ("South Nation Conservation", "ON"), ("Ganaraska Region Conservation Authority", "ON"),
+]
+
+# --- BC regional districts -------------------------------------------------
+REGIONAL_DISTRICTS: List[Tuple] = [
+    ("Capital Regional District", "BC", "CRD"),
+    ("Regional District of Nanaimo", "BC"), ("Cowichan Valley Regional District", "BC"),
+    ("Comox Valley Regional District", "BC"), ("Fraser Valley Regional District", "BC"),
+    ("Regional District of Central Okanagan", "BC"),
+    ("Regional District of Okanagan-Similkameen", "BC"),
+    ("Thompson-Nicola Regional District", "BC"), ("Columbia Shuswap Regional District", "BC"),
+    ("Regional District of North Okanagan", "BC"), ("Cariboo Regional District", "BC"),
+    ("Strathcona Regional District", "BC"), ("Sunshine Coast Regional District", "BC"),
+    ("Squamish-Lillooet Regional District", "BC"),
+]
+
+# --- Additional colleges / CEGEPs / universities --------------------------
+EDUCATION_ADDITIONAL: List[Tuple] = [
+    ("Cambrian College", "ON"), ("Sault College", "ON"), ("Canadore College", "ON"),
+    ("Lambton College", "ON"), ("St. Clair College", "ON"), ("La Cite collegiale", "ON"),
+    ("College Boreal", "ON"), ("Northern College", "ON"),
+    ("Vancouver Community College", "BC"), ("Coast Mountain College", "BC"),
+    ("College of New Caledonia", "BC"), ("North Island College", "BC"),
+    ("Northern Lights College", "BC"), ("Justice Institute of British Columbia", "BC"),
+    ("Emily Carr University of Art and Design", "BC"),
+    ("Grande Prairie Regional College", "AB"), ("Keyano College", "AB"),
+    ("Lakeland College", "AB"), ("Medicine Hat College", "AB"), ("Olds College", "AB"),
+    ("Portage College", "AB"), ("NorQuest College", "AB"),
+    ("Dawson College", "QC"), ("Vanier College", "QC"), ("John Abbott College", "QC"),
+    ("Champlain College", "QC"), ("Cegep de Sainte-Foy", "QC"),
+    ("Parkland College", "SK"), ("Great Plains College", "SK"), ("Carlton Trail College", "SK"),
+    ("University College of the North", "MB"),
+    ("Nova Scotia Agricultural College", "NS"),
+    ("College of the Rockies", "BC"), ("Yukon University", "YT"),
+    ("Aurora College", "NT"), ("Nunavut Arctic College", "NU"),
+]
+
+# --- Additional health bodies / hospitals ---------------------------------
+HEALTH_ADDITIONAL: List[Tuple] = [
+    ("Unity Health Toronto", "ON"), ("University Health Network", "ON", "UHN"),
+    ("Sunnybrook Health Sciences Centre", "ON"), ("The Hospital for Sick Children", "ON", "SickKids"),
+    ("Hamilton Health Sciences", "ON"), ("London Health Sciences Centre", "ON"),
+    ("The Ottawa Hospital", "ON"), ("Trillium Health Partners", "ON"),
+    ("Niagara Health", "ON"), ("Grand River Hospital", "ON"),
+    ("Providence Health Care", "BC"), ("BC Cancer", "BC"),
+    ("Children's Hospital of Eastern Ontario", "ON", "CHEO"),
+    ("Sinai Health", "ON"), ("Michael Garron Hospital", "ON"),
+    ("Centre hospitalier de l'Universite de Montreal", "QC", "CHUM"),
+    ("McGill University Health Centre", "QC", "MUHC"),
+    ("Stollery Children's Hospital", "AB"), ("Alberta Precision Laboratories", "AB"),
+]
+
+# --- Housing authorities --------------------------------------------------
+HOUSING: List[Tuple] = [
+    ("Toronto Community Housing", "ON"), ("Ottawa Community Housing", "ON"),
+    ("BC Housing", "BC"), ("Capital Region Housing", "AB"),
+    ("Calgary Housing Company", "AB"), ("Manitoba Housing", "MB"),
+    ("Saskatchewan Housing Corporation", "SK"), ("Waterloo Region Housing", "ON"),
+    ("Peel Living", "ON"), ("Niagara Regional Housing", "ON"),
+]
+
+# ==========================================================================
+# REGISTRY — single source of truth consumed by slug generation AND geo, so
+# adding a list here automatically flows to both (no drift).
+# ==========================================================================
+CURATED_COLLECTIONS: List[Tuple[List[Tuple], str]] = [
+    (PORT_AUTHORITIES, "port_authority"),
+    (HEALTH_AUTHORITIES, "health"),
+    (HEALTH_ADDITIONAL, "health"),
+    (UNIVERSITIES_COLLEGES, "education"),
+    (EDUCATION_ADDITIONAL, "education"),
+    (TRANSIT_AGENCIES, "transit"),
+    (SCHOOL_BOARDS, "school_board"),
+    (UTILITIES_POLICE_WATER, "utility_police_water"),
+    (LIBRARIES, "library"),
+    (AIRPORTS, "airport"),
+    (CROWN_CORPS, "crown_corp"),
+    (FIRST_NATIONS, "first_nation"),
+    (CONSERVATION_AUTHORITIES, "conservation"),
+    (REGIONAL_DISTRICTS, "municipality"),  # region forms are useful here
+    (HOUSING, "housing"),
+]
+
+
+def all_municipalities() -> List[Tuple[str, str]]:
+    """Offline municipality fallback: the >20k list plus the additional towns."""
+    seen = set()
+    out: List[Tuple[str, str]] = []
+    for name, prov in (*MUNICIPALITIES_OVER_20K, *MUNICIPALITIES_ADDITIONAL):
+        key = (name.lower(), prov)
+        if key not in seen:
+            seen.add(key)
+            out.append((name, prov))
+    return out

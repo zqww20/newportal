@@ -73,18 +73,11 @@ def _build_name_index() -> Tuple[Dict[str, str], Dict[str, str]]:
             full.setdefault(n, prov)
 
     # Municipalities double as place phrases we match inside org names.
-    for name, prov in reference_data.MUNICIPALITIES_OVER_20K:
+    for name, prov in reference_data.all_municipalities():
         add_full(name, prov)
         places.setdefault(_norm(name), prov)
 
-    for collection in (
-        reference_data.PORT_AUTHORITIES,
-        reference_data.HEALTH_AUTHORITIES,
-        reference_data.UNIVERSITIES_COLLEGES,
-        reference_data.TRANSIT_AGENCIES,
-        reference_data.SCHOOL_BOARDS,
-        reference_data.UTILITIES_POLICE_WATER,
-    ):
+    for collection, _category in reference_data.CURATED_COLLECTIONS:
         for entry in collection:
             name, prov = entry[0], entry[1]
             add_full(name, prov)
