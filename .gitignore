@@ -1,0 +1,16 @@
+# Caches and run artifacts
+.bonfire_cache.sqlite3
+.bonfire_cache.sqlite3-*
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Output (regenerate with the tool); keep a committed sample explicitly if desired
+/tmp_*.csv
