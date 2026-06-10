@@ -1,0 +1,1108 @@
+# Canadian public-sector organizations — names file for bonfire_discover.py
+#   Usage: python bonfire_discover.py --names-file data/canadian_public_orgs.txt
+# Format: one org per line, optional ", PROV" (2-letter). '#' lines are comments.
+# Each name is expanded into slug variants and DNS-tested against both TLDs.
+# Compiled across all public-sector categories; overlaps with the built-in
+# reference set are de-duplicated automatically.
+
+# ============================ MUNICIPALITIES ============================
+# --- Ontario (cities) ---
+Toronto, ON
+Ottawa, ON
+Mississauga, ON
+Brampton, ON
+Hamilton, ON
+London, ON
+Markham, ON
+Vaughan, ON
+Kitchener, ON
+Windsor, ON
+Richmond Hill, ON
+Oakville, ON
+Burlington, ON
+Greater Sudbury, ON
+Oshawa, ON
+Barrie, ON
+St. Catharines, ON
+Cambridge, ON
+Kingston, ON
+Guelph, ON
+Waterloo, ON
+Brantford, ON
+Pickering, ON
+Niagara Falls, ON
+Peterborough, ON
+Sault Ste. Marie, ON
+Sarnia, ON
+Welland, ON
+North Bay, ON
+Belleville, ON
+Cornwall, ON
+Timmins, ON
+Quinte West, ON
+St. Thomas, ON
+Woodstock, ON
+Brockville, ON
+Orillia, ON
+Stratford, ON
+Thunder Bay, ON
+Kawartha Lakes, ON
+Kenora, ON
+Dryden, ON
+Elliot Lake, ON
+Temiskaming Shores, ON
+Pembroke, ON
+Port Colborne, ON
+Clarence-Rockland, ON
+Owen Sound, ON
+Thorold, ON
+# --- Ontario (towns / townships / municipalities) ---
+Ajax, ON
+Whitby, ON
+Clarington, ON
+Milton, ON
+Halton Hills, ON
+Caledon, ON
+Newmarket, ON
+Aurora, ON
+Georgina, ON
+East Gwillimbury, ON
+Whitchurch-Stouffville, ON
+King, ON
+Innisfil, ON
+Bradford West Gwillimbury, ON
+New Tecumseth, ON
+Collingwood, ON
+Wasaga Beach, ON
+The Blue Mountains, ON
+Midland, ON
+Penetanguishene, ON
+Cobourg, ON
+Port Hope, ON
+Tillsonburg, ON
+Ingersoll, ON
+Orangeville, ON
+Shelburne, ON
+Mono, ON
+LaSalle, ON
+Tecumseh, ON
+Amherstburg, ON
+Kingsville, ON
+Leamington, ON
+Lakeshore, ON
+Essex, ON
+Fort Erie, ON
+Grimsby, ON
+Lincoln, ON
+Pelham, ON
+West Lincoln, ON
+Niagara-on-the-Lake, ON
+Wainfleet, ON
+Hawkesbury, ON
+Petawawa, ON
+Renfrew, ON
+Arnprior, ON
+Carleton Place, ON
+Smiths Falls, ON
+Perth, ON
+Mississippi Mills, ON
+Russell, ON
+Cochrane, ON
+Hearst, ON
+Kapuskasing, ON
+Iroquois Falls, ON
+Espanola, ON
+Marathon, ON
+Sioux Lookout, ON
+Fort Frances, ON
+Huntsville, ON
+Bracebridge, ON
+Gravenhurst, ON
+Parry Sound, ON
+Wilmot, ON
+Woolwich, ON
+Wellesley, ON
+North Dumfries, ON
+Centre Wellington, ON
+Erin, ON
+Minto, ON
+Mapleton, ON
+Wellington North, ON
+Puslinch, ON
+Guelph/Eramosa, ON
+Strathroy-Caradoc, ON
+Middlesex Centre, ON
+Thames Centre, ON
+North Middlesex, ON
+Norfolk County, ON
+Haldimand County, ON
+Brant County, ON
+Brantford County, ON
+Saugeen Shores, ON
+South Bruce Peninsula, ON
+Kincardine, ON
+Hanover, ON
+Meaford, ON
+Grey Highlands, ON
+West Grey, ON
+Chatham-Kent, ON
+Prince Edward County, ON
+Greater Napanee, ON
+Loyalist, ON
+Selwyn, ON
+Cavan Monaghan, ON
+Scugog, ON
+Uxbridge, ON
+Brock, ON
+Tay, ON
+Tiny, ON
+Springwater, ON
+Oro-Medonte, ON
+Severn, ON
+Ramara, ON
+Adjala-Tosorontio, ON
+Essa, ON
+Clearview, ON
+West Nipissing, ON
+Greater Madawaska, ON
+Champlain, ON
+The Nation, ON
+North Grenville, ON
+Edwardsburgh/Cardinal, ON
+South Stormont, ON
+South Dundas, ON
+North Dundas, ON
+
+# --- Quebec (villes / municipalities) ---
+Montreal, QC
+Quebec City, QC
+Laval, QC
+Gatineau, QC
+Longueuil, QC
+Sherbrooke, QC
+Saguenay, QC
+Levis, QC
+Trois-Rivieres, QC
+Terrebonne, QC
+Saint-Jean-sur-Richelieu, QC
+Repentigny, QC
+Brossard, QC
+Drummondville, QC
+Saint-Jerome, QC
+Granby, QC
+Blainville, QC
+Saint-Hyacinthe, QC
+Shawinigan, QC
+Dollard-des-Ormeaux, QC
+Rimouski, QC
+Chateauguay, QC
+Victoriaville, QC
+Mascouche, QC
+Salaberry-de-Valleyfield, QC
+Rouyn-Noranda, QC
+Sorel-Tracy, QC
+Mirabel, QC
+Boucherville, QC
+Saint-Eustache, QC
+Mont-Laurier, QC
+Sainte-Julie, QC
+Boisbriand, QC
+Sainte-Therese, QC
+Vaudreuil-Dorion, QC
+Pointe-Claire, QC
+Mont-Royal, QC
+Cote Saint-Luc, QC
+Kirkland, QC
+Beaconsfield, QC
+Dorval, QC
+Saint-Bruno-de-Montarville, QC
+Varennes, QC
+Candiac, QC
+La Prairie, QC
+Saint-Constant, QC
+Sainte-Catherine, QC
+Saint-Lambert, QC
+Magog, QC
+Thetford Mines, QC
+Sept-Iles, QC
+Baie-Comeau, QC
+Alma, QC
+Val-d'Or, QC
+Amos, QC
+Joliette, QC
+L'Assomption, QC
+Sainte-Marie, QC
+Saint-Georges, QC
+Cowansville, QC
+Lachute, QC
+Beauharnois, QC
+Gaspe, QC
+Matane, QC
+Riviere-du-Loup, QC
+Sept-Iles, QC
+Beloeil, QC
+Chambly, QC
+Marieville, QC
+Bromont, QC
+Prevost, QC
+Sainte-Adele, QC
+Rosemere, QC
+Lorraine, QC
+Deux-Montagnes, QC
+Saint-Lin-Laurentides, QC
+Contrecoeur, QC
+Saint-Basile-le-Grand, QC
+Pincourt, QC
+Notre-Dame-de-l'Ile-Perrot, QC
+
+# --- British Columbia (cities / districts / towns) ---
+Vancouver, BC
+Surrey, BC
+Burnaby, BC
+Richmond, BC
+Abbotsford, BC
+Coquitlam, BC
+Kelowna, BC
+Saanich, BC
+Delta, BC
+Langley, BC
+Kamloops, BC
+Nanaimo, BC
+Victoria, BC
+Chilliwack, BC
+Maple Ridge, BC
+Prince George, BC
+New Westminster, BC
+Port Coquitlam, BC
+North Vancouver, BC
+West Vancouver, BC
+Vernon, BC
+Penticton, BC
+Campbell River, BC
+Courtenay, BC
+Mission, BC
+Port Moody, BC
+White Rock, BC
+Langford, BC
+Colwood, BC
+Cranbrook, BC
+Fort St. John, BC
+Dawson Creek, BC
+Williams Lake, BC
+Quesnel, BC
+Terrace, BC
+Kitimat, BC
+Prince Rupert, BC
+Powell River, BC
+Nelson, BC
+Trail, BC
+Castlegar, BC
+Rossland, BC
+Fernie, BC
+Kimberley, BC
+Revelstoke, BC
+Salmon Arm, BC
+Enderby, BC
+Armstrong, BC
+Merritt, BC
+Grand Forks, BC
+Greenwood, BC
+Parksville, BC
+Duncan, BC
+North Cowichan, BC
+Comox, BC
+Squamish, BC
+Whistler, BC
+Pitt Meadows, BC
+Port Alberni, BC
+Oak Bay, BC
+Esquimalt, BC
+Central Saanich, BC
+North Saanich, BC
+Sidney, BC
+View Royal, BC
+Sooke, BC
+Metchosin, BC
+Sechelt, BC
+Gibsons, BC
+Qualicum Beach, BC
+Lake Country, BC
+West Kelowna, BC
+Peachland, BC
+Summerland, BC
+Osoyoos, BC
+Oliver, BC
+Hope, BC
+Lillooet, BC
+Smithers, BC
+Vanderhoof, BC
+Fort Nelson, BC
+Tofino, BC
+Ucluelet, BC
+
+# --- Alberta (cities / towns) ---
+Calgary, AB
+Edmonton, AB
+Red Deer, AB
+Lethbridge, AB
+St. Albert, AB
+Medicine Hat, AB
+Grande Prairie, AB
+Airdrie, AB
+Spruce Grove, AB
+Leduc, AB
+Fort Saskatchewan, AB
+Lloydminster, AB
+Camrose, AB
+Cold Lake, AB
+Wetaskiwin, AB
+Brooks, AB
+Beaumont, AB
+Chestermere, AB
+Okotoks, AB
+Cochrane, AB
+Strathmore, AB
+High River, AB
+Canmore, AB
+Banff, AB
+Stony Plain, AB
+Morinville, AB
+Devon, AB
+Sylvan Lake, AB
+Blackfalds, AB
+Lacombe, AB
+Ponoka, AB
+Innisfail, AB
+Olds, AB
+Didsbury, AB
+Drayton Valley, AB
+Whitecourt, AB
+Edson, AB
+Hinton, AB
+Jasper, AB
+Slave Lake, AB
+Peace River, AB
+High Level, AB
+Grande Cache, AB
+Taber, AB
+Coaldale, AB
+Cardston, AB
+Pincher Creek, AB
+Vegreville, AB
+Wainwright, AB
+Stettler, AB
+Drumheller, AB
+Vermilion, AB
+Bonnyville, AB
+St. Paul, AB
+Strathcona County, AB
+Rocky View County, AB
+Parkland County, AB
+Sturgeon County, AB
+Wood Buffalo, AB
+Mackenzie County, AB
+
+# --- Saskatchewan (cities / towns) ---
+Saskatoon, SK
+Regina, SK
+Prince Albert, SK
+Moose Jaw, SK
+Swift Current, SK
+Yorkton, SK
+North Battleford, SK
+Estevan, SK
+Weyburn, SK
+Lloydminster, SK
+Martensville, SK
+Warman, SK
+Melfort, SK
+Humboldt, SK
+Meadow Lake, SK
+Melville, SK
+Kindersley, SK
+Nipawin, SK
+Tisdale, SK
+Rosetown, SK
+Outlook, SK
+Watrous, SK
+Assiniboia, SK
+Esterhazy, SK
+Canora, SK
+Fort Qu'Appelle, SK
+La Ronge, SK
+
+# --- Manitoba (cities / towns) ---
+Winnipeg, MB
+Brandon, MB
+Steinbach, MB
+Winkler, MB
+Portage la Prairie, MB
+Thompson, MB
+Selkirk, MB
+Morden, MB
+Dauphin, MB
+The Pas, MB
+Flin Flon, MB
+Niverville, MB
+Stonewall, MB
+Beausejour, MB
+Neepawa, MB
+Virden, MB
+Swan River, MB
+Gimli, MB
+Hanover, MB
+Springfield, MB
+Headingley, MB
+
+# --- Nova Scotia ---
+Halifax, NS
+Cape Breton, NS
+Truro, NS
+New Glasgow, NS
+Kentville, NS
+Amherst, NS
+Bridgewater, NS
+Yarmouth, NS
+Antigonish, NS
+Wolfville, NS
+Stellarton, NS
+Pictou, NS
+Windsor, NS
+Berwick, NS
+Digby, NS
+Lunenburg, NS
+Annapolis Royal, NS
+Municipality of the County of Kings, NS
+Municipality of the District of Lunenburg, NS
+Municipality of the District of Chester, NS
+Region of Queens, NS
+
+# --- New Brunswick ---
+Moncton, NB
+Saint John, NB
+Fredericton, NB
+Dieppe, NB
+Riverview, NB
+Quispamsis, NB
+Miramichi, NB
+Edmundston, NB
+Bathurst, NB
+Campbellton, NB
+Oromocto, NB
+Sackville, NB
+Shediac, NB
+Woodstock, NB
+Sussex, NB
+Grand Falls, NB
+Tracadie, NB
+Caraquet, NB
+Bouctouche, NB
+
+# --- Newfoundland and Labrador ---
+St. John's, NL
+Conception Bay South, NL
+Mount Pearl, NL
+Corner Brook, NL
+Paradise, NL
+Grand Falls-Windsor, NL
+Gander, NL
+Stephenville, NL
+Clarenville, NL
+Labrador City, NL
+Happy Valley-Goose Bay, NL
+Bay Roberts, NL
+Carbonear, NL
+Torbay, NL
+Portugal Cove-St. Philip's, NL
+Marystown, NL
+Channel-Port aux Basques, NL
+
+# --- Prince Edward Island ---
+Charlottetown, PE
+Summerside, PE
+Stratford, PE
+Cornwall, PE
+Montague, PE
+Kensington, PE
+
+# --- Territories ---
+Whitehorse, YT
+Dawson City, YT
+Yellowknife, NT
+Hay River, NT
+Inuvik, NT
+Fort Smith, NT
+Iqaluit, NU
+Rankin Inlet, NU
+
+# ============================ REGIONAL GOVERNMENTS ============================
+Regional Municipality of York, ON
+Regional Municipality of Peel, ON
+Regional Municipality of Durham, ON
+Regional Municipality of Halton, ON
+Regional Municipality of Waterloo, ON
+Regional Municipality of Niagara, ON
+County of Simcoe, ON
+United Counties of Prescott and Russell, ON
+United Counties of Leeds and Grenville, ON
+County of Wellington, ON
+Oxford County, ON
+Lambton County, ON
+Bruce County, ON
+Grey County, ON
+Dufferin County, ON
+Northumberland County, ON
+Peterborough County, ON
+Hastings County, ON
+Lanark County, ON
+Renfrew County, ON
+Metro Vancouver, BC
+Capital Regional District, BC
+Regional District of Nanaimo, BC
+Cowichan Valley Regional District, BC
+Comox Valley Regional District, BC
+Fraser Valley Regional District, BC
+Regional District of Central Okanagan, BC
+Regional District of Okanagan-Similkameen, BC
+Thompson-Nicola Regional District, BC
+Columbia Shuswap Regional District, BC
+Regional District of North Okanagan, BC
+Cariboo Regional District, BC
+Strathcona Regional District, BC
+Sunshine Coast Regional District, BC
+Squamish-Lillooet Regional District, BC
+Regional District of East Kootenay, BC
+Regional District of Central Kootenay, BC
+Peace River Regional District, BC
+Communaute metropolitaine de Montreal, QC
+Communaute metropolitaine de Quebec, QC
+
+# ============================ UNIVERSITIES ============================
+University of Toronto, ON
+York University, ON
+Toronto Metropolitan University, ON
+McMaster University, ON
+University of Ottawa, ON
+University of Waterloo, ON
+Western University, ON
+Queen's University, ON
+Carleton University, ON
+University of Guelph, ON
+Brock University, ON
+Wilfrid Laurier University, ON
+Trent University, ON
+Lakehead University, ON
+Laurentian University, ON
+OCAD University, ON
+University of Windsor, ON
+Ontario Tech University, ON
+Nipissing University, ON
+Algoma University, ON
+McGill University, QC
+Concordia University, QC
+Universite de Montreal, QC
+Universite Laval, QC
+Universite de Sherbrooke, QC
+Bishop's University, QC
+Polytechnique Montreal, QC
+HEC Montreal, QC
+Universite du Quebec a Montreal, QC
+Universite du Quebec a Trois-Rivieres, QC
+Universite du Quebec a Chicoutimi, QC
+Universite du Quebec a Rimouski, QC
+Universite du Quebec en Outaouais, QC
+Universite du Quebec en Abitibi-Temiscamingue, QC
+Ecole de technologie superieure, QC
+University of British Columbia, BC
+Simon Fraser University, BC
+University of Victoria, BC
+University of Northern British Columbia, BC
+Thompson Rivers University, BC
+Kwantlen Polytechnic University, BC
+Vancouver Island University, BC
+Royal Roads University, BC
+Capilano University, BC
+Emily Carr University of Art and Design, BC
+University of Alberta, AB
+University of Calgary, AB
+University of Lethbridge, AB
+MacEwan University, AB
+Mount Royal University, AB
+Athabasca University, AB
+University of Manitoba, MB
+University of Winnipeg, MB
+Brandon University, MB
+University of Saskatchewan, SK
+University of Regina, SK
+Dalhousie University, NS
+Saint Mary's University, NS
+Acadia University, NS
+Mount Saint Vincent University, NS
+Cape Breton University, NS
+St. Francis Xavier University, NS
+NSCAD University, NS
+University of New Brunswick, NB
+Mount Allison University, NB
+St. Thomas University, NB
+Universite de Moncton, NB
+Memorial University of Newfoundland, NL
+University of Prince Edward Island, PE
+Yukon University, YT
+
+# ============================ COLLEGES / POLYTECHNICS / CEGEPs ============================
+Seneca Polytechnic, ON
+Centennial College, ON
+Humber College, ON
+George Brown College, ON
+Sheridan College, ON
+Conestoga College, ON
+Mohawk College, ON
+Fanshawe College, ON
+Algonquin College, ON
+Durham College, ON
+Fleming College, ON
+Niagara College, ON
+Georgian College, ON
+Confederation College, ON
+Loyalist College, ON
+St. Lawrence College, ON
+Cambrian College, ON
+Sault College, ON
+Canadore College, ON
+Lambton College, ON
+St. Clair College, ON
+La Cite collegiale, ON
+College Boreal, ON
+Northern College, ON
+Collège Ahuntsic, QC
+Cegep de Sainte-Foy, QC
+Cegep de Sherbrooke, QC
+Cegep de Trois-Rivieres, QC
+Cegep de Levis, QC
+Cegep de Rimouski, QC
+Cegep de Chicoutimi, QC
+Cegep de Saint-Laurent, QC
+Cegep du Vieux Montreal, QC
+Cegep Marie-Victorin, QC
+Cegep Edouard-Montpetit, QC
+Cegep Andre-Laurendeau, QC
+Cegep de Saint-Jerome, QC
+Cegep de Drummondville, QC
+Cegep de Granby, QC
+Cegep de Valleyfield, QC
+Cegep de l'Outaouais, QC
+Cegep de Jonquiere, QC
+Cegep de Sept-Iles, QC
+Dawson College, QC
+Vanier College, QC
+John Abbott College, QC
+Champlain College, QC
+Heritage College, QC
+British Columbia Institute of Technology, BC
+Langara College, BC
+Douglas College, BC
+Camosun College, BC
+Okanagan College, BC
+Selkirk College, BC
+College of New Caledonia, BC
+North Island College, BC
+Coast Mountain College, BC
+Northern Lights College, BC
+Vancouver Community College, BC
+Justice Institute of British Columbia, BC
+College of the Rockies, BC
+Southern Alberta Institute of Technology, AB
+Northern Alberta Institute of Technology, AB
+Bow Valley College, AB
+Red Deer Polytechnic, AB
+Lethbridge College, AB
+Medicine Hat College, AB
+Olds College, AB
+Keyano College, AB
+Lakeland College, AB
+NorQuest College, AB
+Portage College, AB
+Grande Prairie Regional College, AB
+Red River College Polytechnic, MB
+Assiniboine Community College, MB
+University College of the North, MB
+Saskatchewan Polytechnic, SK
+Parkland College, SK
+Great Plains College, SK
+Carlton Trail College, SK
+Cumberland College, SK
+Nova Scotia Community College, NS
+New Brunswick Community College, NB
+College of the North Atlantic, NL
+Holland College, PE
+Aurora College, NT
+Nunavut Arctic College, NU
+
+# ============================ SCHOOL BOARDS / DIVISIONS ============================
+Toronto District School Board, ON
+Toronto Catholic District School Board, ON
+Peel District School Board, ON
+Dufferin-Peel Catholic District School Board, ON
+York Region District School Board, ON
+York Catholic District School Board, ON
+Ottawa-Carleton District School Board, ON
+Ottawa Catholic School Board, ON
+Durham District School Board, ON
+Durham Catholic District School Board, ON
+Halton District School Board, ON
+Halton Catholic District School Board, ON
+Waterloo Region District School Board, ON
+Waterloo Catholic District School Board, ON
+Hamilton-Wentworth District School Board, ON
+Thames Valley District School Board, ON
+Upper Grand District School Board, ON
+Simcoe County District School Board, ON
+Greater Essex County District School Board, ON
+Limestone District School Board, ON
+Lambton Kent District School Board, ON
+Grand Erie District School Board, ON
+Near North District School Board, ON
+Rainbow District School Board, ON
+Trillium Lakelands District School Board, ON
+Kawartha Pine Ridge District School Board, ON
+Upper Canada District School Board, ON
+Bluewater District School Board, ON
+Avon Maitland District School Board, ON
+Vancouver School Board, BC
+Surrey Schools, BC
+Burnaby Schools, BC
+Richmond School District, BC
+Coquitlam School District, BC
+Abbotsford School District, BC
+Langley School District, BC
+Central Okanagan Public Schools, BC
+Greater Victoria School District, BC
+Nanaimo Ladysmith Public Schools, BC
+Chilliwack School District, BC
+Kamloops-Thompson School District, BC
+Prince George School District, BC
+Calgary Board of Education, AB
+Calgary Catholic School District, AB
+Edmonton Public Schools, AB
+Edmonton Catholic Schools, AB
+Rocky View Schools, AB
+Elk Island Public Schools, AB
+Red Deer Public Schools, AB
+Black Gold School Division, AB
+Parkland School Division, AB
+Winnipeg School Division, MB
+Pembina Trails School Division, MB
+River East Transcona School Division, MB
+Louis Riel School Division, MB
+Seven Oaks School Division, MB
+St. James-Assiniboia School Division, MB
+Saskatoon Public Schools, SK
+Regina Public Schools, SK
+Greater Saskatoon Catholic Schools, SK
+Prairie Spirit School Division, SK
+Halifax Regional Centre for Education, NS
+Annapolis Valley Regional Centre for Education, NS
+Chignecto-Central Regional Centre for Education, NS
+Anglophone East School District, NB
+Anglophone West School District, NB
+English Montreal School Board, QC
+Lester B. Pearson School Board, QC
+Sir Wilfrid Laurier School Board, QC
+Western Quebec School Board, QC
+Newfoundland and Labrador English School District, NL
+Public Schools Branch, PE
+
+# ============================ HEALTH AUTHORITIES / HOSPITALS ============================
+Nova Scotia Health, NS
+IWK Health Centre, NS
+Vancouver Coastal Health, BC
+Fraser Health, BC
+Interior Health, BC
+Island Health, BC
+Northern Health, BC
+Provincial Health Services Authority, BC
+Providence Health Care, BC
+BC Cancer, BC
+BC Emergency Health Services, BC
+Alberta Health Services, AB
+Saskatchewan Health Authority, SK
+Shared Health Manitoba, MB
+Ontario Health, ON
+Horizon Health Network, NB
+Vitalite Health Network, NB
+Eastern Health, NL
+Central Health, NL
+Western Health, NL
+Newfoundland and Labrador Health Services, NL
+Health PEI, PE
+University Health Network, ON
+Unity Health Toronto, ON
+Sunnybrook Health Sciences Centre, ON
+The Hospital for Sick Children, ON
+Sinai Health, ON
+Michael Garron Hospital, ON
+Scarborough Health Network, ON
+Trillium Health Partners, ON
+William Osler Health System, ON
+Mackenzie Health, ON
+Southlake Regional Health Centre, ON
+Lakeridge Health, ON
+Hamilton Health Sciences, ON
+St. Joseph's Healthcare Hamilton, ON
+Niagara Health, ON
+London Health Sciences Centre, ON
+St. Joseph's Health Care London, ON
+Grand River Hospital, ON
+Kitchener-Waterloo Hospital, ON
+The Ottawa Hospital, ON
+Children's Hospital of Eastern Ontario, ON
+Kingston Health Sciences Centre, ON
+Health Sciences North, ON
+Thunder Bay Regional Health Sciences Centre, ON
+Centre hospitalier de l'Universite de Montreal, QC
+McGill University Health Centre, QC
+CHU Sainte-Justine, QC
+CHU de Quebec-Universite Laval, QC
+Stollery Children's Hospital, AB
+Alberta Children's Hospital, AB
+
+# ============================ TRANSIT AGENCIES ============================
+TransLink, BC
+BC Transit, BC
+Metrolinx, ON
+GO Transit, ON
+Toronto Transit Commission, ON
+OC Transpo, ON
+York Region Transit, ON
+Durham Region Transit, ON
+MiWay, ON
+Brampton Transit, ON
+Grand River Transit, ON
+Hamilton Street Railway, ON
+Burlington Transit, ON
+Oakville Transit, ON
+Milton Transit, ON
+Barrie Transit, ON
+Guelph Transit, ON
+London Transit Commission, ON
+Niagara Region Transit, ON
+Societe de transport de Montreal, QC
+Societe de transport de l'Outaouais, QC
+Reseau de transport de la Capitale, QC
+Reseau de transport metropolitain, QC
+Societe de transport de Levis, QC
+Societe de transport de Laval, QC
+Societe de transport de Sherbrooke, QC
+Societe de transport de Trois-Rivieres, QC
+Calgary Transit, AB
+Edmonton Transit Service, AB
+Red Deer Transit, AB
+Lethbridge Transit, AB
+Winnipeg Transit, MB
+Saskatoon Transit, SK
+Regina Transit, SK
+Halifax Transit, NS
+Codiac Transpo, NB
+St. John's Metrobus, NL
+
+# ============================ PUBLIC LIBRARIES ============================
+Toronto Public Library, ON
+Ottawa Public Library, ON
+Mississauga Library, ON
+Brampton Library, ON
+Hamilton Public Library, ON
+London Public Library, ON
+Markham Public Library, ON
+Vaughan Public Libraries, ON
+Kitchener Public Library, ON
+Windsor Public Library, ON
+Richmond Hill Public Library, ON
+Oakville Public Library, ON
+Burlington Public Library, ON
+Barrie Public Library, ON
+Kingston Frontenac Public Library, ON
+Guelph Public Library, ON
+Vancouver Public Library, BC
+Surrey Libraries, BC
+Burnaby Public Library, BC
+Richmond Public Library, BC
+Greater Victoria Public Library, BC
+Fraser Valley Regional Library, BC
+Okanagan Regional Library, BC
+Vancouver Island Regional Library, BC
+Coquitlam Public Library, BC
+Calgary Public Library, AB
+Edmonton Public Library, AB
+Red Deer Public Library, AB
+Winnipeg Public Library, MB
+Regina Public Library, SK
+Saskatoon Public Library, SK
+Halifax Public Libraries, NS
+Fredericton Public Library, NB
+Toronto Reference Library, ON
+
+# ============================ AIRPORT AUTHORITIES ============================
+Greater Toronto Airports Authority, ON
+Vancouver Airport Authority, BC
+Calgary Airport Authority, AB
+Edmonton International Airport, AB
+Ottawa International Airport Authority, ON
+Winnipeg Airports Authority, MB
+Halifax International Airport Authority, NS
+Aeroports de Montreal, QC
+Greater Moncton International Airport, NB
+Regina Airport Authority, SK
+Saskatoon Airport Authority, SK
+Victoria Airport Authority, BC
+Kelowna International Airport, BC
+Thunder Bay International Airport, ON
+St. John's International Airport Authority, NL
+London International Airport, ON
+Region of Waterloo International Airport, ON
+Charlottetown Airport Authority, PE
+Fredericton International Airport, NB
+Gander International Airport Authority, NL
+Prince George Airport Authority, BC
+
+# ============================ PORT AUTHORITIES ============================
+Vancouver Fraser Port Authority, BC
+Prince Rupert Port Authority, BC
+Nanaimo Port Authority, BC
+Port Alberni Port Authority, BC
+Montreal Port Authority, QC
+Quebec Port Authority, QC
+Trois-Rivieres Port Authority, QC
+Saguenay Port Authority, QC
+Sept-Iles Port Authority, QC
+Halifax Port Authority, NS
+Belledune Port Authority, NB
+Saint John Port Authority, NB
+PortsToronto, ON
+Hamilton-Oshawa Port Authority, ON
+Windsor Port Authority, ON
+Thunder Bay Port Authority, ON
+
+# ============================ CROWN CORPORATIONS / AGENCIES ============================
+BC Ferries, BC
+Insurance Corporation of British Columbia, BC
+BC Housing, BC
+BC Lottery Corporation, BC
+WorkSafeBC, BC
+Liquor Control Board of Ontario, ON
+Ontario Power Generation, ON
+Hydro One, ON
+Infrastructure Ontario, ON
+Ontario Lottery and Gaming Corporation, ON
+Workplace Safety and Insurance Board, ON
+Hydro-Quebec, QC
+Societe des alcools du Quebec, QC
+Loto-Quebec, QC
+Investissement Quebec, QC
+Saskatchewan Government Insurance, SK
+SaskPower, SK
+SaskEnergy, SK
+SaskTel, SK
+Manitoba Public Insurance, MB
+Manitoba Hydro, MB
+Manitoba Liquor and Lotteries, MB
+Alberta Gaming Liquor and Cannabis, AB
+ATB Financial, AB
+Travel Alberta, AB
+Nova Scotia Liquor Corporation, NS
+Nova Scotia Power, NS
+NB Power, NB
+Newfoundland and Labrador Hydro, NL
+Nalcor Energy, NL
+Canada Post
+Via Rail
+Canada Mortgage and Housing Corporation
+Business Development Bank of Canada
+Export Development Canada
+Royal Canadian Mint
+Canadian Broadcasting Corporation
+Atomic Energy of Canada Limited
+Defence Construction Canada
+
+# ============================ UTILITIES / POLICE / WATER ============================
+EPCOR, AB
+ENMAX, AB
+ATCO, AB
+FortisBC, BC
+FortisAlberta, AB
+Toronto Hydro, ON
+Alectra Utilities, ON
+Hydro Ottawa, ON
+Elexicon Energy, ON
+Halifax Water, NS
+EPCOR Water, AB
+Greater Vancouver Water District, BC
+Toronto Police Service, ON
+Peel Regional Police, ON
+York Regional Police, ON
+Ottawa Police Service, ON
+Durham Regional Police Service, ON
+Halton Regional Police Service, ON
+Niagara Regional Police Service, ON
+Waterloo Regional Police Service, ON
+Hamilton Police Service, ON
+London Police Service, ON
+Windsor Police Service, ON
+Vancouver Police Department, BC
+Calgary Police Service, AB
+Edmonton Police Service, AB
+Winnipeg Police Service, MB
+Saskatoon Police Service, SK
+Regina Police Service, SK
+Halifax Regional Police, NS
+
+# ============================ HOUSING AUTHORITIES ============================
+Toronto Community Housing, ON
+Ottawa Community Housing, ON
+Capital Region Housing, AB
+Calgary Housing Company, AB
+Manitoba Housing, MB
+Saskatchewan Housing Corporation, SK
+Waterloo Region Housing, ON
+Peel Living, ON
+Niagara Regional Housing, ON
+Region of Durham Housing, ON
+
+# ============================ CONSERVATION AUTHORITIES (ON) ============================
+Toronto and Region Conservation Authority, ON
+Credit Valley Conservation, ON
+Conservation Halton, ON
+Grand River Conservation Authority, ON
+Lake Simcoe Region Conservation Authority, ON
+Nottawasaga Valley Conservation Authority, ON
+Hamilton Conservation Authority, ON
+Otonabee Conservation, ON
+Upper Thames River Conservation Authority, ON
+Rideau Valley Conservation Authority, ON
+South Nation Conservation, ON
+Ganaraska Region Conservation Authority, ON
+Central Lake Ontario Conservation Authority, ON
+Cataraqui Region Conservation Authority, ON
+
+# ============================ FIRST NATIONS / INDIGENOUS ============================
+Six Nations of the Grand River, ON
+Mississaugas of the Credit First Nation, ON
+Wikwemikong Unceded Territory, ON
+Nishnawbe Aski Nation, ON
+Membertou First Nation, NS
+Eskasoni First Nation, NS
+Millbrook First Nation, NS
+Tk'emlups te Secwepemc, BC
+Musqueam Indian Band, BC
+Squamish Nation, BC
+Tsleil-Waututh Nation, BC
+Westbank First Nation, BC
+Cowichan Tribes, BC
+Osoyoos Indian Band, BC
+Saddle Lake Cree Nation, AB
+Tsuut'ina Nation, AB
+Blood Tribe, AB
+Cowessess First Nation, SK
+File Hills Qu'Appelle Tribal Council, SK
+Southern Chiefs Organization, MB
+Metis Nation of Ontario, ON
+Metis Nation British Columbia, BC

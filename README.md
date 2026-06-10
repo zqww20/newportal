@@ -159,7 +159,12 @@ in rough order of impact:
    python bonfire_discover.py --names-file my_orgs.txt
    ```
    Each name is expanded through the slug-variant rules. Add municipalities,
-   hospitals, libraries, airports, First Nations, crown corps, etc.
+   hospitals, libraries, airports, First Nations, crown corps, etc. A bundled
+   ~1,050-name starter list spanning every public-sector category ships at
+   `data/canadian_public_orgs.txt`:
+   ```bash
+   python bonfire_discover.py --names-file data/canadian_public_orgs.txt
+   ```
 3. **Test raw slugs directly** (bypass name→slug generation):
    ```bash
    python bonfire_discover.py --slug-file my_slugs.txt   # one slug per line
